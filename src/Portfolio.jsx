@@ -482,13 +482,13 @@ const Portfolio = () => {
       screenshots: [immo1, immo2, immo3, immo4, immo5, immo6, immo7]
     },
     {
-      title: 'LHANOUT - Inventory Management',
-      description: 'Solution complète de gestion d\'inventaire moderne (Bilingue FR/AR). Tableau de bord analytics, gestion hiérarchique, promotions et sécurité renforcée.',
-      tech: ['React', 'Node.js', 'PostgreSQL', 'Tailwind'],
-      image: projet8_1,
+      title: 'Smart Fishing Management',
+      description: 'Platform Designed for modern fishing fleet management. Monitor vessel vitals, track resources, and manage mission logistics with surgical precision.',
+      tech: ['React', 'Node.js', 'MySQL', 'Recharts'],
+      image: projet7_1,
       github: 'https://github.com/OUABEN',
       live: '#',
-      screenshots: [projet8_1, projet8_2, projet8_3, projet8_4, projet8_5, projet8_6, projet8_7, projet8_8, projet8_9]
+      screenshots: [projet7_1, projet7_2, projet7_3, projet7_4, projet7_5, projet7_8]
     },
     {
       title: 'Luxury E-commerce Android App',
@@ -501,13 +501,13 @@ const Portfolio = () => {
     },
     // ===== AUTRES PROJETS (Catalogue complet) =====
     {
-      title: 'Smart Fishing Management',
-      description: 'Platform Designed for modern fishing fleet management. Monitor vessel vitals, track resources, and manage mission logistics with surgical precision.',
-      tech: ['React', 'Node.js', 'MySQL', 'Recharts'],
-      image: projet7_1,
+      title: 'LHANOUT - Inventory Management',
+      description: 'Solution complète de gestion d\'inventaire moderne (Bilingue FR/AR). Tableau de bord analytics, gestion hiérarchique, promotions et sécurité renforcée.',
+      tech: ['React', 'Node.js', 'PostgreSQL', 'Tailwind'],
+      image: projet8_1,
       github: 'https://github.com/OUABEN',
       live: '#',
-      screenshots: [projet7_1, projet7_2, projet7_3, projet7_4, projet7_5, projet7_8]
+      screenshots: [projet8_1, projet8_2, projet8_3, projet8_4, projet8_5, projet8_6, projet8_7, projet8_8, projet8_9]
     },
     {
       title: 'Data Analyse – Ventes & Livraisons',
