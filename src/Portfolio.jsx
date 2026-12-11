@@ -129,6 +129,7 @@ import hr4 from "./assets/image/hr/11_4.jpeg";
 import hr5 from "./assets/image/hr/11_5.jpeg";
 import hr6 from "./assets/image/hr/11_6.jpeg";
 import hr7 from "./assets/image/hr/11_7.jpeg";
+import hr8 from "./assets/image/hr/11_8.jpg";
 
 // Project 12 Images (ImmoPro - SaaS Real Estate)
 import immo1 from "./assets/image/emmpo/12_1.jpeg";
@@ -138,6 +139,20 @@ import immo4 from "./assets/image/emmpo/12_4.jpeg";
 import immo5 from "./assets/image/emmpo/12_5.jpeg";
 import immo6 from "./assets/image/emmpo/12_6.jpeg";
 import immo7 from "./assets/image/emmpo/12_7.jpeg";
+
+// Project 13 Images (CyberDesk AI - Top 3 key visuals)
+import cyber2 from "./assets/image/screenshots_cyberdisk/02_admin_dashboard.png";
+import cyber5 from "./assets/image/screenshots_cyberdisk/05_ai_agents_monitor.png";
+import cyber6 from "./assets/image/screenshots_cyberdisk/06_ai_assistant.jpeg";
+
+// Project 14 Images (AtlasCovoit Maroc / Maroc iDrive - Top 3 key visuals)
+import covoit2 from "./assets/image/maroc_idrive/2.jpeg";
+import covoit4 from "./assets/image/maroc_idrive/4.jpeg";
+import covoit6 from "./assets/image/maroc_idrive/6.jpeg";
+
+// Project 15 Images (Parkly Intelligent)
+import parklyMain from "./assets/image/screenshots_parkly_intellegent/parkly-main.png";
+import parklyBooking from "./assets/image/screenshots_parkly_intellegent/parkly-booking.png";
 
 // Professional Experience Logos
 import logoAGH from "./assets/image/Logoa_AGH.webp";
@@ -156,6 +171,11 @@ const Portfolio = () => {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterCategory, setFilterCategory] = useState('All');
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -405,6 +425,7 @@ const Portfolio = () => {
   };
 
   const projects = [
+    // ===== TOP 8 PROJETS PHARES =====
     {
       title: 'Royal Air Maroc — Réservation de Vols Mobile',
       description: 'Application mobile complète de réservation de vols inspirée de Royal Air Maroc. Recherche dynamique de vols, sélection interactive des sièges cabine en temps réel, architecture MVVM/Provider et authentification JWT.',
@@ -416,13 +437,40 @@ const Portfolio = () => {
       screenshots: [air1, air3, air4, air5, air6, air7, air8]
     },
     {
-      title: 'HR-Maroc — Système ERP RH & Moteur de Paie',
-      description: 'ERP Full-Stack conforme au Code du Travail marocain (Loi n° 65-99). Moteur de paie automatisé (cotisations CNSS/AMO, barème IR progressif), bulletins de paie PDF officiels, télédéclaration Damancom et audit trail.',
-      tech: ['Spring Boot', 'Java 21', 'React', 'TypeScript', 'PostgreSQL', 'Tailwind'],
-      image: hr1,
+      title: 'HR Maroc — Système ERP RH, Moteur de Paie & Assistant Agent IA',
+      description: 'ERP RH conforme au Code du Travail marocain : paie automatisée (CNSS, AMO, IR), télédéclaration Damancom, bulletins PDF et audit trail. Intègre un Agent IA (Function Calling) pilotant le système en langage naturel sous contrôle RBAC.',
+      tech: ['Spring Boot', 'Java 21', 'React', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Gemini / Groq API'],
+      image: hr8,
       github: 'https://github.com/OUABEN',
       live: '#',
-      screenshots: [hr1, hr2, hr3, hr4, hr5, hr6, hr7]
+      screenshots: [hr8, hr1, hr2, hr3, hr4, hr5, hr6, hr7]
+    },
+    {
+      title: 'CyberDesk AI — Plateforme ITSM & SOC Multi-Agents',
+      description: 'Plateforme SaaS combinant gestion des incidents IT (ITSM), réponse sécurité (SOC), RAG PostgreSQL et un pipeline autonome de 8 agents IA avec validation humaine (Human-in-the-Loop), WebSockets STOMP et RBAC JWT.',
+      tech: ['Spring Boot 4.2', 'Spring AI', 'Java 21', 'React 18', 'TypeScript', 'PostgreSQL'],
+      image: cyber2,
+      github: 'https://github.com/OUABEN',
+      live: '#',
+      screenshots: [cyber2, cyber5, cyber6]
+    },
+    {
+      title: 'AtlasCovoit Maroc — Covoiturage Multi-Étapes',
+      description: 'Plateforme de covoiturage interurbain au Maroc découpée en segments. Réservation de sous-portions, verrouillage pessimiste anti-surréservation (PESSIMISTIC_WRITE), tarification dynamique OSRM, remboursements automatiques et back-office EasyAdmin 5.',
+      tech: ['Symfony 7.4', 'PHP 8.3', 'Doctrine ORM', 'MySQL 8', 'Docker', 'OSRM'],
+      image: covoit2,
+      github: 'https://github.com/OUABEN/covoiturage-maroc',
+      live: '#',
+      screenshots: [covoit2, covoit4, covoit6]
+    },
+    {
+      title: 'Parkly — Réservation Intelligente de Parking',
+      description: 'Application map-first de découverte et réservation de parkings au Maroc (Casablanca, Rabat, Agadir). Carte interactive OpenStreetMap/Leaflet, verrouillage PostgreSQL (FOR UPDATE), simulation de paiement et migrations Flyway.',
+      tech: ['Spring Boot', 'Java 21', 'React', 'PostgreSQL', 'Flyway', 'Leaflet'],
+      image: parklyMain,
+      github: 'https://github.com/OUABEN',
+      live: '#',
+      screenshots: [parklyMain, parklyBooking]
     },
     {
       title: 'ImmoPro — SaaS Immobilier Méditerranéen',
@@ -434,13 +482,13 @@ const Portfolio = () => {
       screenshots: [immo1, immo2, immo3, immo4, immo5, immo6, immo7]
     },
     {
-      title: 'CoWorkingSpace Distributed System',
-      description: 'Academic project implementing a distributed system using Java RMI with a multi-layer architecture and a web interface.',
-      tech: ['Spring Boot', 'RMI', 'JPA', 'React'],
-      image: projet3_1,
+      title: 'LHANOUT - Inventory Management',
+      description: 'Solution complète de gestion d\'inventaire moderne (Bilingue FR/AR). Tableau de bord analytics, gestion hiérarchique, promotions et sécurité renforcée.',
+      tech: ['React', 'Node.js', 'PostgreSQL', 'Tailwind'],
+      image: projet8_1,
       github: 'https://github.com/OUABEN',
       live: '#',
-      screenshots: [projet3_1, projet3_2, projet3_3, projet3_4]
+      screenshots: [projet8_1, projet8_2, projet8_3, projet8_4, projet8_5, projet8_6, projet8_7, projet8_8, projet8_9]
     },
     {
       title: 'Luxury E-commerce Android App',
@@ -450,6 +498,16 @@ const Portfolio = () => {
       github: 'https://github.com/OUABEN',
       live: '#',
       screenshots: [Mobile1, Mobile2, Mobile3, Mobile4]
+    },
+    // ===== AUTRES PROJETS (Catalogue complet) =====
+    {
+      title: 'Smart Fishing Management',
+      description: 'Platform Designed for modern fishing fleet management. Monitor vessel vitals, track resources, and manage mission logistics with surgical precision.',
+      tech: ['React', 'Node.js', 'MySQL', 'Recharts'],
+      image: projet7_1,
+      github: 'https://github.com/OUABEN',
+      live: '#',
+      screenshots: [projet7_1, projet7_2, projet7_3, projet7_4, projet7_5, projet7_8]
     },
     {
       title: 'Data Analyse – Ventes & Livraisons',
@@ -461,13 +519,13 @@ const Portfolio = () => {
       screenshots: [BI1, BI2, BI3, BI4]
     },
     {
-      title: 'Smart Fishing Management',
-      description: 'Platform Designed for modern fishing fleet management. Monitor vessel vitals, track resources, and manage mission logistics with surgical precision.',
-      tech: ['React', 'Node.js', 'MySQL', 'Recharts'],
-      image: projet7_1,
+      title: 'CoWorkingSpace Distributed System',
+      description: 'Academic project implementing a distributed system using Java RMI with a multi-layer architecture and a web interface.',
+      tech: ['Spring Boot', 'RMI', 'JPA', 'React'],
+      image: projet3_1,
       github: 'https://github.com/OUABEN',
       live: '#',
-      screenshots: [projet7_1, projet7_2, projet7_3, projet7_4, projet7_5, projet7_8]
+      screenshots: [projet3_1, projet3_2, projet3_3, projet3_4]
     },
     {
       title: 'Taylor Swift Lyrics Generator',
@@ -477,15 +535,6 @@ const Portfolio = () => {
       github: 'https://github.com/OUABEN',
       live: '#',
       screenshots: [projet2_1, projet2_2, projet2_3, projet2_4, projet2_5, projet2_6]
-    },
-    {
-      title: 'LHANOUT - Inventory Management',
-      description: 'Solution complète de gestion d\'inventaire moderne (Bilingue FR/AR). Tableau de bord analytics, gestion hiérarchique, promotions et sécurité renforcée.',
-      tech: ['React', 'Node.js', 'PostgreSQL', 'Tailwind'],
-      image: projet8_1,
-      github: 'https://github.com/OUABEN',
-      live: '#',
-      screenshots: [projet8_1, projet8_2, projet8_3, projet8_4, projet8_5, projet8_6, projet8_7, projet8_8, projet8_9]
     },
     {
       title: 'Business Analytics Dashboard',
@@ -543,7 +592,7 @@ const Portfolio = () => {
 
 
   const stats = [
-    { label: 'Projets Terminés', value: '12+', icon: <CheckCircle className="w-6 h-6" /> },
+    { label: 'Projets Terminés', value: '15+', icon: <CheckCircle className="w-6 h-6" /> },
     { label: 'Années d\'Études', value: '4+', icon: <Clock className="w-6 h-6" /> },
     { label: 'Certifications', value: '9+', icon: <Award className="w-6 h-6" /> },
     { label: 'Technologies', value: '18+', icon: <Zap className="w-6 h-6" /> }
@@ -551,8 +600,29 @@ const Portfolio = () => {
 
   // ===== fin des données =====
 
-  const bgClass = theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50';
-  const textClass = theme === 'dark' ? 'text-gray-100' : 'text-gray-900';
+  const isDark = theme === 'dark';
+  const bgClass = isDark ? 'bg-gray-900' : 'bg-slate-50';
+  const textClass = isDark ? 'text-gray-100' : 'text-slate-900';
+  const headingGradient = isDark
+    ? 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)'
+    : 'linear-gradient(135deg, #0f172a 0%, #4338ca 55%, #2563eb 100%)';
+  const subTextClass = isDark ? 'text-gray-400' : 'text-slate-600';
+  const bodyTextClass = isDark ? 'text-gray-300' : 'text-slate-700';
+  const cardSurfaceStyle = {
+    background: isDark ? 'rgba(10,10,22,0.75)' : '#ffffff',
+    backdropFilter: 'blur(28px)',
+    border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.16)',
+    boxShadow: isDark
+      ? '0 24px 64px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05)'
+      : '0 12px 32px rgba(15,23,42,0.08), 0 1px 3px rgba(15,23,42,0.06)',
+  };
+  const badgePillStyle = {
+    background: isDark ? 'rgba(139,92,246,0.08)' : 'rgba(124,58,237,0.10)',
+    borderColor: isDark ? 'rgba(139,92,246,0.25)' : 'rgba(124,58,237,0.35)',
+    boxShadow: isDark ? '0 0 30px rgba(139,92,246,0.1)' : '0 4px 16px rgba(124,58,237,0.10)',
+  };
+  const badgeTextClass = isDark ? 'text-purple-400' : 'text-purple-700';
+  const badgeIconClass = isDark ? 'w-4 h-4 text-purple-400' : 'w-4 h-4 text-purple-700';
 
   const renderFormationModal = () => {
     if (!selectedFormation) return null;
@@ -654,7 +724,7 @@ const Portfolio = () => {
   };
 
   const renderAllProjectsView = () => {
-    const categories = ['All', 'React', 'Spring Boot', 'Flutter', 'Kotlin', 'Node.js', 'Python', 'Power BI'];
+    const categories = ['All', 'React', 'Spring Boot', 'Symfony', 'Flutter', 'Kotlin', 'Node.js', 'Python', 'Power BI'];
 
     const filteredProjects = projects.filter(project => {
       const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -691,25 +761,25 @@ const Portfolio = () => {
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border backdrop-blur-xl transition-all duration-300 hover:scale-105 group cursor-pointer"
                 style={{
-                  background: theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
-                  borderColor: theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+                  background: isDark ? 'rgba(255,255,255,0.05)' : '#ffffff',
+                  borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.18)',
                 }}
               >
-                <ArrowLeft size={16} className="text-blue-400 group-hover:-translate-x-1 transition-transform" />
-                <span className="text-xs font-bold tracking-wide text-gray-300">Retour au Portfolio</span>
+                <ArrowLeft size={16} className={`${isDark ? 'text-blue-400' : 'text-blue-600'} group-hover:-translate-x-1 transition-transform`} />
+                <span className={`text-xs font-bold tracking-wide ${isDark ? 'text-gray-300' : 'text-slate-800'}`}>Retour au Portfolio</span>
               </button>
 
               <div
                 className="inline-flex items-center gap-2 px-4 py-1.5 mb-3 rounded-full border backdrop-blur-xl block w-fit"
-                style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)' }}
+                style={badgePillStyle}
               >
-                <Briefcase className="w-3.5 h-3.5 text-purple-400" />
-                <span className="text-[11px] font-bold tracking-widest uppercase text-purple-400">Catalogue Complet</span>
+                <Briefcase className={`w-3.5 h-3.5 ${badgeTextClass}`} />
+                <span className={`text-[11px] font-bold tracking-widest uppercase ${badgeTextClass}`}>Catalogue Complet</span>
               </div>
 
               <h1
                 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight"
-                style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+                style={{ background: headingGradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
               >
                 Tous les Projets
               </h1>
@@ -718,16 +788,16 @@ const Portfolio = () => {
             {/* Filters & Search */}
             <div className="flex flex-col sm:flex-row gap-3.5 items-stretch sm:items-center">
               <div className="relative">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+                <Search className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${subTextClass}`} size={16} />
                 <input
                   type="text"
                   placeholder="Rechercher un projet..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className={`pl-10 pr-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-500/40 w-full sm:w-64 backdrop-blur-xl ${
-                    theme === 'dark'
+                    isDark
                       ? 'bg-white/5 border-white/10 text-gray-100 placeholder-gray-500 focus:border-purple-500/50'
-                      : 'bg-white/80 border-black/10 text-gray-900 placeholder-gray-400 focus:border-purple-500'
+                      : 'bg-white border-slate-300 text-slate-900 placeholder-slate-500 focus:border-purple-600 shadow-sm'
                   }`}
                 />
               </div>
@@ -742,9 +812,9 @@ const Portfolio = () => {
                       className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 whitespace-nowrap border ${
                         isActive
                           ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white border-transparent shadow-lg shadow-purple-500/25 scale-105'
-                          : theme === 'dark'
+                          : isDark
                             ? 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white'
-                            : 'bg-black/5 text-gray-600 border-black/10 hover:bg-black/10 hover:text-gray-900'
+                            : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900'
                       }`}
                     >
                       {cat}
@@ -781,12 +851,7 @@ const Portfolio = () => {
                     {/* Card Body */}
                     <div
                       className="relative w-full h-full flex flex-col justify-between rounded-3xl overflow-hidden"
-                      style={{
-                        background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                        backdropFilter: 'blur(28px)',
-                        border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                        boxShadow: `0 20px 50px rgba(0,0,0,${theme === 'dark' ? '0.4' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                      }}
+                      style={cardSurfaceStyle}
                     >
                       {/* Top accent bar */}
                       <div
@@ -845,9 +910,9 @@ const Portfolio = () => {
                                 href={project.github}
                                 onClick={(e) => e.stopPropagation()}
                                 className={`flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 hover:scale-110 border ${
-                                  theme === 'dark'
+                                  isDark
                                     ? 'bg-white/5 hover:bg-white/10 text-gray-300 border-white/10'
-                                    : 'bg-black/5 hover:bg-black/10 text-gray-700 border-black/10'
+                                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                                 }`}
                               >
                                 <Github size={14} />
@@ -859,9 +924,9 @@ const Portfolio = () => {
                                   setCurrentScreenshotIndex(0);
                                 }}
                                 className={`flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 hover:scale-110 border ${
-                                  theme === 'dark'
+                                  isDark
                                     ? 'bg-white/5 hover:bg-white/10 text-gray-300 border-white/10'
-                                    : 'bg-black/5 hover:bg-black/10 text-gray-700 border-black/10'
+                                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                                 }`}
                               >
                                 <ExternalLink size={14} />
@@ -869,7 +934,7 @@ const Portfolio = () => {
                             </div>
                           </div>
 
-                          <p className={`text-xs sm:text-sm leading-relaxed mb-5 line-clamp-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                          <p className={`text-xs sm:text-sm leading-relaxed mb-5 line-clamp-2 ${bodyTextClass}`}>
                             {project.description}
                           </p>
                         </div>
@@ -877,7 +942,7 @@ const Portfolio = () => {
 
                       {/* Tech stack */}
                       <div className="px-6 pb-6 pt-0">
-                        <div className={`pt-4 border-t ${theme === 'dark' ? 'border-white/8' : 'border-gray-100'}`}>
+                        <div className={`pt-4 border-t ${isDark ? 'border-white/8' : 'border-slate-200'}`}>
                           <div className="flex flex-wrap gap-1.5">
                             {project.tech.map((tech, tIdx) => (
                               <span
@@ -885,8 +950,8 @@ const Portfolio = () => {
                                 className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all duration-200 hover:scale-105"
                                 style={{
                                   background: `linear-gradient(135deg, ${clr.from}14, ${clr.to}14)`,
-                                  borderColor: `${clr.from}40`,
-                                  color: theme === 'dark' ? '#f1f5f9' : '#0f172a',
+                                  borderColor: isDark ? `${clr.from}40` : `${clr.from}70`,
+                                  color: isDark ? '#f1f5f9' : '#0f172a',
                                 }}
                               >
                                 {tech}
@@ -902,11 +967,11 @@ const Portfolio = () => {
             </div>
           ) : (
             <div className="text-center py-24">
-              <div className="inline-flex p-6 rounded-full bg-white/5 border border-white/10 mb-6">
-                <Search size={40} className="text-gray-400" />
+              <div className={`inline-flex p-6 rounded-full border mb-6 ${isDark ? 'bg-white/5 border-white/10' : 'bg-white border-slate-300 shadow-sm'}`}>
+                <Search size={40} className={subTextClass} />
               </div>
-              <h3 className="text-2xl font-bold mb-2 text-gray-200">Aucun projet trouvé</h3>
-              <p className="text-gray-400">Essayez de modifier vos critères de recherche ou de filtre.</p>
+              <h3 className={`text-2xl font-bold mb-2 ${isDark ? 'text-gray-200' : 'text-slate-900'}`}>Aucun projet trouvé</h3>
+              <p className={subTextClass}>Essayez de modifier vos critères de recherche ou de filtre.</p>
             </div>
           )}
         </div>
@@ -922,26 +987,31 @@ const Portfolio = () => {
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl">
           <nav
             style={{
-              background: 'rgba(8, 8, 20, 0.65)',
+              background: isDark ? 'rgba(8, 8, 20, 0.72)' : 'rgba(255, 255, 255, 0.90)',
               backdropFilter: 'blur(28px) saturate(180%)',
               WebkitBackdropFilter: 'blur(28px) saturate(180%)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              boxShadow: '0 8px 40px rgba(0,0,0,0.45), 0 0 0 0.5px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.06)'
+              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.16)',
+              boxShadow: isDark
+                ? '0 8px 40px rgba(0,0,0,0.45), 0 0 0 0.5px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.06)'
+                : '0 8px 32px rgba(15,23,42,0.12)'
             }}
             className="rounded-full px-4 py-2.5 flex items-center justify-between"
           >
             <div
-              className="text-lg font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent cursor-pointer select-none tracking-tight"
+              className="text-lg font-bold bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent cursor-pointer select-none tracking-tight"
               onClick={() => setShowAllProjects(false)}
             >
               {'<OUABEN />'}
             </div>
             <button
               onClick={toggleTheme}
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }}
+              style={{
+                background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)',
+                border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.18)',
+              }}
               className="p-2 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-purple-500/20"
             >
-              {theme === 'dark' ? <Sun size={16} className="text-yellow-300" /> : <Moon size={16} className="text-blue-400" />}
+              {isDark ? <Sun size={16} className="text-yellow-300" /> : <Moon size={16} className="text-slate-700" />}
             </button>
           </nav>
         </div>
@@ -960,17 +1030,17 @@ const Portfolio = () => {
           role="navigation"
           aria-label="Main navigation"
           style={{
-            background: theme === 'dark'
+            background: isDark
               ? 'rgba(8, 8, 20, 0.72)'
-              : 'rgba(255, 255, 255, 0.70)',
+              : 'rgba(255, 255, 255, 0.90)',
             backdropFilter: 'blur(32px) saturate(200%)',
             WebkitBackdropFilter: 'blur(32px) saturate(200%)',
-            border: theme === 'dark'
+            border: isDark
               ? '1px solid rgba(255,255,255,0.07)'
-              : '1px solid rgba(0,0,0,0.08)',
-            boxShadow: theme === 'dark'
+              : '1px solid rgba(15,23,42,0.16)',
+            boxShadow: isDark
               ? '0 8px 48px rgba(0,0,0,0.55), 0 0 0 0.5px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.07)'
-              : '0 8px 40px rgba(0,0,0,0.12), 0 2px 0 rgba(0,0,0,0.04)'
+              : '0 8px 36px rgba(15,23,42,0.12), 0 1px 2px rgba(15,23,42,0.06)'
           }}
           className="rounded-full px-3 sm:px-5 py-2 flex items-center justify-between gap-3"
         >
@@ -1005,8 +1075,8 @@ const Portfolio = () => {
                   className="relative px-3 py-1.5 text-sm font-medium rounded-full transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   style={{
                     color: isActive
-                      ? '#fff'
-                      : theme === 'dark' ? 'rgba(200,200,220,0.75)' : 'rgba(40,40,60,0.75)'
+                      ? (isDark ? '#fff' : '#312e81')
+                      : isDark ? 'rgba(200,200,220,0.75)' : 'rgba(15,23,42,0.82)'
                   }}
                 >
                   {/* active pill background */}
@@ -1042,12 +1112,15 @@ const Portfolio = () => {
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }}
+              style={{
+                background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)',
+                border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.18)'
+              }}
               className="p-2 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-md hover:shadow-purple-500/20 outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
-              {theme === 'dark'
+              {isDark
                 ? <Sun size={15} className="text-yellow-300" />
-                : <Moon size={15} className="text-slate-600" />}
+                : <Moon size={15} className="text-slate-700" />}
             </button>
 
             {/* Let's Talk CTA */}
@@ -1195,10 +1268,10 @@ const Portfolio = () => {
               <div
                 className="relative rounded-3xl overflow-hidden p-2 transition-all duration-500 group-hover:scale-[1.02]"
                 style={{
-                  background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
+                  background: isDark ? 'rgba(10,10,22,0.75)' : '#ffffff',
                   backdropFilter: 'blur(28px)',
-                  border: theme === 'dark' ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
-                  boxShadow: `0 24px 64px rgba(0,0,0,${theme === 'dark' ? '0.5' : '0.1'})`,
+                  border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(15,23,42,0.16)',
+                  boxShadow: `0 24px 64px rgba(0,0,0,${isDark ? '0.5' : '0.12'})`,
                 }}
               >
                 <div className="relative rounded-2xl overflow-hidden">
@@ -1234,25 +1307,25 @@ const Portfolio = () => {
               </span>
             </h1>
 
-            <div className="text-2xl sm:text-3xl font-extrabold mb-5 tracking-tight text-gray-200">
+            <div className={`text-2xl sm:text-3xl font-extrabold mb-5 tracking-tight ${isDark ? 'text-gray-200' : 'text-slate-900'}`}>
               Développeur Full-Stack
             </div>
 
-            <p className="text-sm sm:text-base text-gray-400 max-w-xl mb-8 leading-relaxed mx-auto lg:mx-0">
-              Développeur <span className="text-blue-400 font-semibold">Full-Stack web et mobile</span>, spécialisé dans la création d’applications modernes, performantes et{' '}
-              <span className="text-purple-400 font-semibold">bien structurées</span> avec{' '}
-              <span className="text-pink-400 font-semibold">Laravel, Node js/React, Spring Boot</span> et{' '}
-              <span className="text-blue-400 font-semibold">Flutter</span>.
+            <p className={`text-sm sm:text-base max-w-xl mb-8 leading-relaxed mx-auto lg:mx-0 ${subTextClass}`}>
+              Développeur <span className={`${isDark ? 'text-blue-400' : 'text-blue-600'} font-semibold`}>Full-Stack web et mobile</span>, spécialisé dans la création d’applications modernes, performantes et{' '}
+              <span className={`${isDark ? 'text-purple-400' : 'text-purple-600'} font-semibold`}>bien structurées</span> avec{' '}
+              <span className={`${isDark ? 'text-pink-400' : 'text-pink-600'} font-semibold`}>Laravel, Node js/React, Spring Boot</span> et{' '}
+              <span className={`${isDark ? 'text-blue-400' : 'text-blue-600'} font-semibold`}>Flutter</span>.
             </p>
 
             {/* Stats Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-10">
               {stats.map((stat, index) => {
                 const statGradients = [
-                  { border: 'rgba(6,182,212,0.4)', icon: 'text-cyan-400', glow: 'rgba(6,182,212,0.15)' },
-                  { border: 'rgba(168,85,247,0.4)', icon: 'text-purple-400', glow: 'rgba(168,85,247,0.15)' },
-                  { border: 'rgba(236,72,153,0.4)', icon: 'text-pink-400', glow: 'rgba(236,72,153,0.15)' },
-                  { border: 'rgba(59,130,246,0.4)', icon: 'text-blue-400', glow: 'rgba(59,130,246,0.15)' },
+                  { border: 'rgba(6,182,212,0.4)', icon: isDark ? 'text-cyan-400' : 'text-cyan-600', glow: 'rgba(6,182,212,0.15)' },
+                  { border: 'rgba(168,85,247,0.4)', icon: isDark ? 'text-purple-400' : 'text-purple-600', glow: 'rgba(168,85,247,0.15)' },
+                  { border: 'rgba(236,72,153,0.4)', icon: isDark ? 'text-pink-400' : 'text-pink-600', glow: 'rgba(236,72,153,0.15)' },
+                  { border: 'rgba(59,130,246,0.4)', icon: isDark ? 'text-blue-400' : 'text-blue-600', glow: 'rgba(59,130,246,0.15)' },
                 ];
                 const cfg = statGradients[index % statGradients.length];
 
@@ -1264,19 +1337,19 @@ const Portfolio = () => {
                     <div
                       className="relative rounded-2xl p-4 text-center overflow-hidden transition-all duration-300"
                       style={{
-                        background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
+                        background: isDark ? 'rgba(10,10,22,0.75)' : '#ffffff',
                         backdropFilter: 'blur(24px)',
-                        border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                        boxShadow: `0 10px 30px rgba(0,0,0,${theme === 'dark' ? '0.3' : '0.05'})`,
+                        border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.16)',
+                        boxShadow: isDark ? '0 10px 30px rgba(0,0,0,0.3)' : '0 8px 24px rgba(15,23,42,0.07)',
                       }}
                     >
                       <div className="flex justify-center mb-1.5 transition-transform duration-300 group-hover:scale-110">
                         <span className={cfg.icon}>{stat.icon}</span>
                       </div>
-                      <div className={`text-2xl sm:text-3xl font-black mb-0.5 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                      <div className={`text-2xl sm:text-3xl font-black mb-0.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                         {stat.value}
                       </div>
-                      <div className="text-[11px] font-bold text-gray-400 tracking-wide uppercase">
+                      <div className={`text-[11px] font-bold tracking-wide uppercase ${subTextClass}`}>
                         {stat.label}
                       </div>
                     </div>
@@ -1302,9 +1375,9 @@ const Portfolio = () => {
               <button
                 onClick={() => scrollToSection('contact')}
                 className={`px-6 py-3.5 rounded-2xl font-bold text-sm tracking-wide border transition-all duration-300 hover:scale-105 ${
-                  theme === 'dark'
+                  isDark
                     ? 'bg-white/5 border-white/15 text-gray-200 hover:bg-white/10 hover:border-white/30'
-                    : 'bg-black/5 border-black/15 text-gray-800 hover:bg-black/10 hover:border-black/30'
+                    : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100 hover:border-slate-400 shadow-sm'
                 }`}
               >
                 Me Contacter
@@ -1312,9 +1385,9 @@ const Portfolio = () => {
 
               <button
                 className={`group px-6 py-3.5 rounded-2xl font-bold text-sm tracking-wide border transition-all duration-300 hover:scale-105 flex items-center gap-2 ${
-                  theme === 'dark'
+                  isDark
                     ? 'bg-purple-500/10 border-purple-500/30 text-purple-300 hover:bg-purple-500/20 hover:border-purple-500/50'
-                    : 'bg-purple-50 border-purple-300 text-purple-700 hover:bg-purple-100'
+                    : 'bg-purple-50 border-purple-300 text-purple-800 hover:bg-purple-100 shadow-sm'
                 }`}
               >
                 <span>Télécharger CV</span>
@@ -1327,7 +1400,7 @@ const Portfolio = () => {
         <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
           <button
             onClick={() => scrollToSection('about')}
-            className="p-2 rounded-full text-gray-400 hover:text-white transition-colors animate-bounce"
+            className={`p-2 rounded-full transition-colors animate-bounce ${isDark ? 'text-gray-400 hover:text-white' : 'text-slate-500 hover:text-slate-900'}`}
             aria-label="Scroll down"
           >
             <ChevronDown size={28} />
@@ -1348,40 +1421,36 @@ const Portfolio = () => {
           <div className="text-center mb-20">
             <div
               className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border backdrop-blur-xl"
-              style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)', boxShadow: '0 0 30px rgba(139,92,246,0.1)' }}
+              style={badgePillStyle}
             >
-              <Award className="w-4 h-4 text-purple-400" />
-              <span className="text-xs font-bold tracking-widest uppercase text-purple-400">À propos de moi</span>
+              <Award className={badgeIconClass} />
+              <span className={`text-xs font-bold tracking-widest uppercase ${badgeTextClass}`}>À propos de moi</span>
             </div>
             <h2
               className="text-4xl sm:text-5xl lg:text-6xl font-black mb-5 tracking-tight"
-              style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+              style={{ background: headingGradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               Créer l'Excellence Numérique
             </h2>
-            <p className="text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+            <p className={`text-base ${subTextClass} max-w-xl mx-auto leading-relaxed`}>
               Passionné par l'innovation et engagé pour la qualité
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 items-stretch">
 
-            {/* Left Card: Presentation & Bio without outer/inner border */}
+            {/* Left Card: Presentation & Bio */}
             <div className="group relative transition-all duration-500 hover:-translate-y-1.5 flex">
-              {/* Outer hover glow without harsh border */}
+              {/* Outer hover glow */}
               <div
                 className="absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 style={{ background: 'linear-gradient(135deg, rgba(6,182,212,0.12), rgba(59,130,246,0.12))' }}
               />
 
-              {/* Card body - border and left bar removed */}
+              {/* Card body */}
               <div
                 className="relative w-full rounded-3xl overflow-hidden p-7 sm:p-9 flex flex-col justify-between"
-                style={{
-                  background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                  backdropFilter: 'blur(28px)',
-                  boxShadow: `0 24px 64px rgba(0,0,0,${theme === 'dark' ? '0.45' : '0.08'})`,
-                }}
+                style={cardSurfaceStyle}
               >
                 {/* Shimmer sweep */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
@@ -1391,60 +1460,60 @@ const Portfolio = () => {
                 <div className="space-y-6 relative z-10">
                   <h3
                     className="text-2xl sm:text-3xl font-extrabold leading-snug tracking-tight"
-                    style={{ color: theme === 'dark' ? '#f1f5f9' : '#0f172a' }}
+                    style={{ color: isDark ? '#f1f5f9' : '#0f172a' }}
                   >
                     Bonjour ! Je suis{' '}
-                    <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                       OUABEN Mohamed
                     </span>
                   </h3>
 
-                  <p className={`text-sm sm:text-base leading-relaxed ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                  <p className={`text-sm sm:text-base leading-relaxed ${bodyTextClass}`}>
                     Développeur Full-Stack web et mobile, je conçois et développe des applications modernes en utilisant des technologies telles que Laravel, React, Spring Boot et Kotlin.
                   </p>
 
-                  <p className={`text-sm sm:text-base leading-relaxed ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                  <p className={`text-sm sm:text-base leading-relaxed ${bodyTextClass}`}>
                     Actuellement étudiant en Master d’Excellence en Ingénierie Logicielle à l’Université Ibn Zohr d’Agadir (Maroc), je poursuis ma formation tout en renforçant mes compétences à travers des projets pratiques et innovants.
                   </p>
 
-                  <p className={`text-sm sm:text-base leading-relaxed ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                  <p className={`text-sm sm:text-base leading-relaxed ${bodyTextClass}`}>
                     Motivé, curieux et rigoureux, je suis à la recherche d’opportunités pour mettre en pratique mes connaissances et évoluer dans le domaine du développement logiciel.
                   </p>
                 </div>
 
                 {/* Status Badges */}
-                <div className="pt-8 border-t border-white/8 mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 relative z-10">
+                <div className={`pt-8 border-t ${isDark ? 'border-white/8' : 'border-slate-200'} mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 relative z-10`}>
                   <div
                     className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border transition-all duration-300 hover:scale-105"
                     style={{
-                      background: theme === 'dark' ? 'rgba(34,197,94,0.08)' : 'rgba(34,197,94,0.06)',
-                      borderColor: 'rgba(34,197,94,0.25)',
+                      background: isDark ? 'rgba(34,197,94,0.08)' : 'rgba(34,197,94,0.10)',
+                      borderColor: isDark ? 'rgba(34,197,94,0.25)' : 'rgba(22,163,74,0.40)',
                     }}
                   >
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                    <span className="text-xs font-bold text-emerald-400">Stage / Emploi</span>
+                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                    <span className={`text-xs font-bold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>Stage / Emploi</span>
                   </div>
 
                   <div
                     className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border transition-all duration-300 hover:scale-105"
                     style={{
-                      background: theme === 'dark' ? 'rgba(59,130,246,0.08)' : 'rgba(59,130,246,0.06)',
-                      borderColor: 'rgba(59,130,246,0.25)',
+                      background: isDark ? 'rgba(59,130,246,0.08)' : 'rgba(59,130,246,0.10)',
+                      borderColor: isDark ? 'rgba(59,130,246,0.25)' : 'rgba(37,99,235,0.40)',
                     }}
                   >
-                    <div className="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
-                    <span className="text-xs font-bold text-blue-400">Travail à distance</span>
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
+                    <span className={`text-xs font-bold ${isDark ? 'text-blue-400' : 'text-blue-700'}`}>Travail à distance</span>
                   </div>
 
                   <div
                     className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border transition-all duration-300 hover:scale-105"
                     style={{
-                      background: theme === 'dark' ? 'rgba(168,85,247,0.08)' : 'rgba(168,85,247,0.06)',
-                      borderColor: 'rgba(168,85,247,0.25)',
+                      background: isDark ? 'rgba(168,85,247,0.08)' : 'rgba(168,85,247,0.10)',
+                      borderColor: isDark ? 'rgba(168,85,247,0.25)' : 'rgba(147,51,234,0.40)',
                     }}
                   >
-                    <div className="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_rgba(192,132,252,0.8)]" />
-                    <span className="text-xs font-bold text-purple-400">Projets académiques</span>
+                    <div className="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse shadow-[0_0_8px_rgba(192,132,252,0.8)]" />
+                    <span className={`text-xs font-bold ${isDark ? 'text-purple-400' : 'text-purple-700'}`}>Projets académiques</span>
                   </div>
                 </div>
               </div>
@@ -1462,12 +1531,7 @@ const Portfolio = () => {
               {/* Card body */}
               <div
                 className="relative w-full rounded-3xl overflow-hidden p-7 sm:p-9 flex flex-col justify-between"
-                style={{
-                  background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                  backdropFilter: 'blur(28px)',
-                  border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                  boxShadow: `0 24px 64px rgba(0,0,0,${theme === 'dark' ? '0.45' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                }}
+                style={cardSurfaceStyle}
               >
                 {/* Left accent bar */}
                 <div
@@ -1482,12 +1546,12 @@ const Portfolio = () => {
 
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/35 flex items-center justify-center ${badgeTextClass}`}>
                       <Zap size={20} />
                     </div>
                     <h3
                       className="text-xl sm:text-2xl font-extrabold tracking-tight"
-                      style={{ color: theme === 'dark' ? '#f1f5f9' : '#0f172a' }}
+                      style={{ color: isDark ? '#f1f5f9' : '#0f172a' }}
                     >
                       Aperçu des Technologies
                     </h3>
@@ -1498,18 +1562,18 @@ const Portfolio = () => {
                     <div
                       className="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02]"
                       style={{
-                        background: theme === 'dark' ? 'rgba(59,130,246,0.06)' : 'rgba(59,130,246,0.04)',
-                        borderColor: 'rgba(59,130,246,0.18)',
+                        background: isDark ? 'rgba(59,130,246,0.06)' : 'rgba(59,130,246,0.06)',
+                        borderColor: isDark ? 'rgba(59,130,246,0.22)' : 'rgba(37,99,235,0.32)',
                       }}
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 text-blue-400 shrink-0">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/35 shrink-0 ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
                         <Code size={22} />
                       </div>
                       <div>
-                        <p className={`font-bold text-sm sm:text-base ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>
+                        <p className={`font-bold text-sm sm:text-base ${isDark ? 'text-gray-100' : 'text-slate-900'}`}>
                           Développement Front-end
                         </p>
-                        <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                        <p className={`text-xs sm:text-sm ${subTextClass} mt-0.5`}>
                           React.js, HTML/CSS/JS, Tailwind, Flutter
                         </p>
                       </div>
@@ -1519,18 +1583,18 @@ const Portfolio = () => {
                     <div
                       className="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02]"
                       style={{
-                        background: theme === 'dark' ? 'rgba(34,197,94,0.06)' : 'rgba(34,197,94,0.04)',
-                        borderColor: 'rgba(34,197,94,0.18)',
+                        background: isDark ? 'rgba(34,197,94,0.06)' : 'rgba(34,197,94,0.06)',
+                        borderColor: isDark ? 'rgba(34,197,94,0.22)' : 'rgba(22,163,74,0.32)',
                       }}
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 border border-green-500/30 text-green-400 shrink-0">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 border border-green-500/35 shrink-0 ${isDark ? 'text-green-400' : 'text-emerald-600'}`}>
                         <Server size={22} />
                       </div>
                       <div>
-                        <p className={`font-bold text-sm sm:text-base ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>
+                        <p className={`font-bold text-sm sm:text-base ${isDark ? 'text-gray-100' : 'text-slate-900'}`}>
                           Développement Back-end
                         </p>
-                        <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                        <p className={`text-xs sm:text-sm ${subTextClass} mt-0.5`}>
                           Laravel, Spring Boot, Node.js, ASP.NET
                         </p>
                       </div>
@@ -1540,18 +1604,18 @@ const Portfolio = () => {
                     <div
                       className="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02]"
                       style={{
-                        background: theme === 'dark' ? 'rgba(168,85,247,0.06)' : 'rgba(168,85,247,0.04)',
-                        borderColor: 'rgba(168,85,247,0.18)',
+                        background: isDark ? 'rgba(168,85,247,0.06)' : 'rgba(168,85,247,0.06)',
+                        borderColor: isDark ? 'rgba(168,85,247,0.22)' : 'rgba(147,51,234,0.32)',
                       }}
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 text-purple-400 shrink-0">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/35 shrink-0 ${badgeTextClass}`}>
                         <Database size={22} />
                       </div>
                       <div>
-                        <p className={`font-bold text-sm sm:text-base ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>
+                        <p className={`font-bold text-sm sm:text-base ${isDark ? 'text-gray-100' : 'text-slate-900'}`}>
                           Gestion de Bases de Données
                         </p>
-                        <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                        <p className={`text-xs sm:text-sm ${subTextClass} mt-0.5`}>
                           MySQL, PostgreSQL, SQL Server, Room
                         </p>
                       </div>
@@ -1561,18 +1625,18 @@ const Portfolio = () => {
                     <div
                       className="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02]"
                       style={{
-                        background: theme === 'dark' ? 'rgba(249,115,22,0.06)' : 'rgba(249,115,22,0.04)',
-                        borderColor: 'rgba(249,115,22,0.18)',
+                        background: isDark ? 'rgba(249,115,22,0.06)' : 'rgba(249,115,22,0.06)',
+                        borderColor: isDark ? 'rgba(249,115,22,0.22)' : 'rgba(234,88,12,0.32)',
                       }}
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-orange-500/20 to-amber-500/20 border border-orange-500/30 text-orange-400 shrink-0">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br from-orange-500/20 to-amber-500/20 border border-orange-500/35 shrink-0 ${isDark ? 'text-orange-400' : 'text-orange-600'}`}>
                         <Wrench size={22} />
                       </div>
                       <div>
-                        <p className={`font-bold text-sm sm:text-base ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>
+                        <p className={`font-bold text-sm sm:text-base ${isDark ? 'text-gray-100' : 'text-slate-900'}`}>
                           Mobile & Tools
                         </p>
-                        <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                        <p className={`text-xs sm:text-sm ${subTextClass} mt-0.5`}>
                           Kotlin, Jetpack Compose, Docker, Git/GitHub
                         </p>
                       </div>
@@ -1586,7 +1650,7 @@ const Portfolio = () => {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className={`py-28 px-4 sm:px-6 relative overflow-hidden ${theme === 'dark' ? 'bg-gradient-to-b from-gray-900 via-[#0d0d1a] to-gray-900' : 'bg-gradient-to-b from-gray-50 via-slate-100/60 to-gray-50'}`}>
+      <section id="skills" className={`py-28 px-4 sm:px-6 relative overflow-hidden ${isDark ? 'bg-gradient-to-b from-gray-900 via-[#0d0d1a] to-gray-900' : 'bg-gradient-to-b from-slate-50 via-slate-100/80 to-slate-50'}`}>
 
         {/* Ambient Glows */}
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/8 rounded-full blur-[140px] pointer-events-none" />
@@ -1598,18 +1662,18 @@ const Portfolio = () => {
           <div className="text-center mb-20">
             <div
               className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border backdrop-blur-xl"
-              style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)', boxShadow: '0 0 30px rgba(139,92,246,0.1)' }}
+              style={badgePillStyle}
             >
-              <Code className="w-4 h-4 text-purple-400" />
-              <span className="text-xs font-bold tracking-widest uppercase text-purple-400">Expertise Technique</span>
+              <Code className={badgeIconClass} />
+              <span className={`text-xs font-bold tracking-widest uppercase ${badgeTextClass}`}>Expertise Technique</span>
             </div>
             <h2
               className="text-4xl sm:text-5xl lg:text-6xl font-black mb-5 tracking-tight"
-              style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+              style={{ background: headingGradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               Expertise Technique
             </h2>
-            <p className="text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+            <p className={`text-base ${subTextClass} max-w-xl mx-auto leading-relaxed`}>
               Maîtrise complète de la pile de développement
             </p>
           </div>
@@ -1686,12 +1750,7 @@ const Portfolio = () => {
                   {/* Card body */}
                   <div
                     className="relative w-full rounded-3xl overflow-hidden p-6 sm:p-7 flex flex-col justify-between"
-                    style={{
-                      background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                      backdropFilter: 'blur(28px)',
-                      border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                      boxShadow: `0 20px 50px rgba(0,0,0,${theme === 'dark' ? '0.4' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                    }}
+                    style={cardSurfaceStyle}
                   >
                     {/* Top accent bar */}
                     <div
@@ -1750,7 +1809,8 @@ const Portfolio = () => {
                             <div
                               className="h-2 rounded-full overflow-hidden p-0.5"
                               style={{
-                                background: theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+                                background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.10)',
+                                border: isDark ? 'none' : '1px solid rgba(15,23,42,0.10)',
                               }}
                             >
                               <div
@@ -1787,23 +1847,23 @@ const Portfolio = () => {
           <div className="text-center mb-20">
             <div
               className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border backdrop-blur-xl"
-              style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)', boxShadow: '0 0 30px rgba(139,92,246,0.1)' }}
+              style={badgePillStyle}
             >
-              <Briefcase className="w-4 h-4 text-purple-400" />
-              <span className="text-xs font-bold tracking-widest uppercase text-purple-400">
+              <Briefcase className={badgeIconClass} />
+              <span className={`text-xs font-bold tracking-widest uppercase ${badgeTextClass}`}>
                 Parcours en Entreprise
               </span>
             </div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-5 tracking-tight"
               style={{
-                background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)',
+                background: headingGradient,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
             >
               Expérience Professionnelle
             </h2>
-            <p className="text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+            <p className={`text-base ${subTextClass} max-w-xl mx-auto leading-relaxed`}>
               Immersions stratégiques en entreprise axées sur le développement Full-Stack, Mobile
             </p>
           </div>
@@ -1827,12 +1887,7 @@ const Portfolio = () => {
                   {/* Card body */}
                   <div
                     className="relative rounded-3xl overflow-hidden"
-                    style={{
-                      background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                      backdropFilter: 'blur(28px)',
-                      border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                      boxShadow: `0 24px 64px rgba(0,0,0,${theme === 'dark' ? '0.45' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                    }}
+                    style={cardSurfaceStyle}
                   >
                     {/* Left accent bar */}
                     <div
@@ -1851,29 +1906,32 @@ const Portfolio = () => {
                       {/* LEFT: Company Identity Panel */}
                       <div
                         className="flex flex-row sm:flex-col items-center gap-5 px-6 py-7 sm:w-52 sm:shrink-0 sm:justify-center"
-                        style={{ borderRight: theme === 'dark' ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)' }}
+                        style={{ borderRight: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(15,23,42,0.12)' }}
                       >
                         <div
                           className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl bg-white p-2.5 flex items-center justify-center shrink-0 transition-all duration-500 group-hover:scale-110"
-                          style={{ boxShadow: `0 0 0 2px rgba(255,255,255,0.08), 0 8px 32px ${clr.glow}` }}
+                          style={{
+                            border: isDark ? 'none' : '1px solid rgba(15,23,42,0.15)',
+                            boxShadow: `0 0 0 2px rgba(255,255,255,0.08), 0 8px 32px ${clr.glow}`,
+                          }}
                         >
                           <img src={exp.logo} alt="" className="w-full h-full object-contain" />
                         </div>
 
                         <div className="flex flex-col gap-2 sm:items-center sm:text-center">
-                          <p className={`text-sm font-extrabold leading-snug ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>
+                          <p className={`text-sm font-extrabold leading-snug ${isDark ? 'text-gray-100' : 'text-slate-900'}`}>
                             {exp.company}
                           </p>
                           <div className="flex flex-wrap items-center gap-1.5 sm:justify-center">
-                            <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-400 border border-blue-500/25">
+                            <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest border ${isDark ? 'bg-blue-500/10 text-blue-400 border-blue-500/25' : 'bg-blue-50 text-blue-700 border-blue-300'}`}>
                               Stage
                             </span>
-                            <span className={`text-[10px] font-bold ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                            <span className={`text-[10px] font-bold ${subTextClass}`}>
                               • {exp.duration}
                             </span>
                           </div>
-                          <div className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold border ${theme === 'dark' ? 'bg-white/5 text-gray-300 border-white/10' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>
-                            <Calendar size={10} className="text-purple-400 shrink-0" />
+                          <div className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold border ${isDark ? 'bg-white/5 text-gray-300 border-white/10' : 'bg-slate-100 text-slate-700 border-slate-300'}`}>
+                            <Calendar size={10} className={badgeTextClass} />
                             <span>{exp.period}</span>
                           </div>
                         </div>
@@ -1885,13 +1943,13 @@ const Portfolio = () => {
                         <div>
                           <h3
                             className="text-lg sm:text-xl lg:text-2xl font-extrabold mb-3 leading-snug tracking-tight"
-                            style={{ color: theme === 'dark' ? '#f1f5f9' : '#0f172a' }}
+                            style={{ color: isDark ? '#f1f5f9' : '#0f172a' }}
                           >
                             {exp.role}
                           </h3>
                           <span
                             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-bold tracking-wide border"
-                            style={{ background: `linear-gradient(135deg, ${clr.from}18, ${clr.to}14)`, borderColor: `${clr.from}40`, color: clr.from }}
+                            style={{ background: `linear-gradient(135deg, ${clr.from}18, ${clr.to}14)`, borderColor: isDark ? `${clr.from}40` : `${clr.from}70`, color: isDark ? clr.from : '#0f172a' }}
                           >
                             <Zap size={11} />
                             {exp.domain}
@@ -1902,7 +1960,7 @@ const Portfolio = () => {
                           {exp.achievements.map((item, idx) => (
                             <li
                               key={idx}
-                              className={`flex items-start gap-3 px-3 py-2.5 rounded-xl border border-transparent transition-all duration-200 ${theme === 'dark' ? 'hover:bg-white/[0.03] hover:border-white/5' : 'hover:bg-gray-50 hover:border-gray-200'}`}
+                              className={`flex items-start gap-3 px-3 py-2.5 rounded-xl border border-transparent transition-all duration-200 ${isDark ? 'hover:bg-white/[0.03] hover:border-white/5' : 'hover:bg-slate-50 hover:border-slate-200'}`}
                             >
                               <div
                                 className="mt-0.5 w-[18px] h-[18px] rounded-full flex items-center justify-center shrink-0"
@@ -1910,23 +1968,23 @@ const Portfolio = () => {
                               >
                                 <CheckCircle size={11} className="text-white" />
                               </div>
-                              <span className={`text-xs sm:text-sm font-medium leading-relaxed ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                              <span className={`text-xs sm:text-sm font-medium leading-relaxed ${bodyTextClass}`}>
                                 {item}
                               </span>
                             </li>
                           ))}
                         </ul>
 
-                        <div className={`pt-4 border-t ${theme === 'dark' ? 'border-white/8' : 'border-gray-100'}`}>
-                          <p className="text-[10px] font-black uppercase tracking-[0.14em] text-gray-500 mb-2.5 flex items-center gap-1.5">
-                            <Wrench size={10} className="text-yellow-400" />
+                        <div className={`pt-4 border-t ${isDark ? 'border-white/8' : 'border-slate-200'}`}>
+                          <p className={`text-[10px] font-black uppercase tracking-[0.14em] ${subTextClass} mb-2.5 flex items-center gap-1.5`}>
+                            <Wrench size={10} className={isDark ? 'text-yellow-400' : 'text-amber-600'} />
                             Stack Technique
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {exp.stack.map((tech) => (
                               <span
                                 key={tech.name}
-                                className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all duration-200 hover:scale-105 ${tech.color}`}
+                                className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all duration-200 hover:scale-105 ${isDark ? tech.color : 'bg-slate-100 text-slate-800 border-slate-300'}`}
                               >
                                 {tech.name}
                               </span>
@@ -1956,18 +2014,18 @@ const Portfolio = () => {
           <div className="text-center mb-20">
             <div
               className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border backdrop-blur-xl"
-              style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)', boxShadow: '0 0 30px rgba(139,92,246,0.1)' }}
+              style={badgePillStyle}
             >
-              <Briefcase className="w-4 h-4 text-purple-400" />
-              <span className="text-xs font-bold tracking-widest uppercase text-purple-400">Projets Phares</span>
+              <Briefcase className={badgeIconClass} />
+              <span className={`text-xs font-bold tracking-widest uppercase ${badgeTextClass}`}>Projets Phares</span>
             </div>
             <h2
               className="text-4xl sm:text-5xl lg:text-6xl font-black mb-5 tracking-tight"
-              style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+              style={{ background: headingGradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               Projets Phares
             </h2>
-            <p className="text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+            <p className={`text-base ${subTextClass} max-w-xl mx-auto leading-relaxed`}>
               Présentation de solutions innovantes et d'implémentations modernes
             </p>
           </div>
@@ -2010,12 +2068,7 @@ const Portfolio = () => {
                   {/* Card Body */}
                   <div
                     className="relative w-full h-full flex flex-col justify-between rounded-3xl overflow-hidden"
-                    style={{
-                      background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                      backdropFilter: 'blur(28px)',
-                      border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                      boxShadow: `0 24px 64px rgba(0,0,0,${theme === 'dark' ? '0.45' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                    }}
+                    style={cardSurfaceStyle}
                   >
                     {/* Top accent bar */}
                     <div
@@ -2074,9 +2127,9 @@ const Portfolio = () => {
                               href={project.github}
                               onClick={(e) => e.stopPropagation()}
                               className={`flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 hover:scale-110 border ${
-                                theme === 'dark'
+                                isDark
                                   ? 'bg-white/5 hover:bg-white/10 text-gray-300 border-white/10'
-                                  : 'bg-black/5 hover:bg-black/10 text-gray-700 border-black/10'
+                                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                               }`}
                             >
                               <Github size={14} />
@@ -2088,9 +2141,9 @@ const Portfolio = () => {
                                 setCurrentScreenshotIndex(0);
                               }}
                               className={`flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 hover:scale-110 border ${
-                                theme === 'dark'
+                                isDark
                                   ? 'bg-white/5 hover:bg-white/10 text-gray-300 border-white/10'
-                                  : 'bg-black/5 hover:bg-black/10 text-gray-700 border-black/10'
+                                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                               }`}
                             >
                               <ExternalLink size={14} />
@@ -2098,7 +2151,7 @@ const Portfolio = () => {
                           </div>
                         </div>
 
-                        <p className={`text-xs sm:text-sm leading-relaxed mb-5 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                        <p className={`text-xs sm:text-sm leading-relaxed mb-5 ${bodyTextClass}`}>
                           {project.description}
                         </p>
                       </div>
@@ -2106,7 +2159,7 @@ const Portfolio = () => {
 
                     {/* Tech stack */}
                     <div className="px-6 pb-6 pt-0">
-                      <div className={`pt-4 border-t ${theme === 'dark' ? 'border-white/8' : 'border-gray-100'}`}>
+                      <div className={`pt-4 border-t ${isDark ? 'border-white/8' : 'border-slate-200'}`}>
                         <div className="flex flex-wrap gap-1.5">
                           {project.tech.map((tech, tIdx) => (
                             <span
@@ -2114,8 +2167,8 @@ const Portfolio = () => {
                               className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all duration-200 hover:scale-105"
                               style={{
                                 background: `linear-gradient(135deg, ${clr.from}14, ${clr.to}14)`,
-                                borderColor: `${clr.from}40`,
-                                color: theme === 'dark' ? '#f1f5f9' : '#0f172a',
+                                borderColor: isDark ? `${clr.from}40` : `${clr.from}70`,
+                                color: isDark ? '#f1f5f9' : '#0f172a',
                               }}
                             >
                               {tech}
@@ -2160,18 +2213,18 @@ const Portfolio = () => {
           <div className="text-center mb-20">
             <div
               className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border backdrop-blur-xl"
-              style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)', boxShadow: '0 0 30px rgba(139,92,246,0.1)' }}
+              style={badgePillStyle}
             >
-              <Clock className="w-4 h-4 text-purple-400" />
-              <span className="text-xs font-bold tracking-widest uppercase text-purple-400">Jalons Éducatifs</span>
+              <Clock className={badgeIconClass} />
+              <span className={`text-xs font-bold tracking-widest uppercase ${badgeTextClass}`}>Jalons Éducatifs</span>
             </div>
             <h2
               className="text-4xl sm:text-5xl lg:text-6xl font-black mb-5 tracking-tight"
-              style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+              style={{ background: headingGradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               Parcours Professionnel
             </h2>
-            <p className="text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+            <p className={`text-base ${subTextClass} max-w-xl mx-auto leading-relaxed`}>
               Évolution académique et jalons de formation d'excellence
             </p>
           </div>
@@ -2207,12 +2260,7 @@ const Portfolio = () => {
                   {/* Card Body */}
                   <div
                     className="relative rounded-3xl overflow-hidden p-7 sm:p-8 ml-8 md:ml-0 transition-all duration-500 group-hover:-translate-y-1.5"
-                    style={{
-                      background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                      backdropFilter: 'blur(28px)',
-                      border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                      boxShadow: `0 20px 50px rgba(0,0,0,${theme === 'dark' ? '0.4' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                    }}
+                    style={cardSurfaceStyle}
                   >
                     {/* Top Accent bar */}
                     <div
@@ -2230,26 +2278,26 @@ const Portfolio = () => {
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border"
                         style={{
                           background: `linear-gradient(135deg, ${clr.from}15, ${clr.to}15)`,
-                          borderColor: `${clr.from}30`,
-                          color: clr.from,
+                          borderColor: isDark ? `${clr.from}30` : `${clr.from}60`,
+                          color: isDark ? clr.from : '#1e293b',
                         }}
                       >
                         <Calendar size={11} />
                         {item.year}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${isDark ? 'bg-purple-500/10 text-purple-400 border-purple-500/20' : 'bg-purple-50 text-purple-700 border-purple-300'}`}>
                         Éducation
                       </span>
                     </div>
 
                     <h3
-                      className="text-xl sm:text-2xl font-extrabold mb-2 leading-snug tracking-tight transition-colors duration-300 group-hover:text-blue-400"
-                      style={{ color: theme === 'dark' ? '#f1f5f9' : '#0f172a' }}
+                      className="text-xl sm:text-2xl font-extrabold mb-2 leading-snug tracking-tight transition-colors duration-300 group-hover:text-blue-500"
+                      style={{ color: isDark ? '#f1f5f9' : '#0f172a' }}
                     >
                       {item.role}
                     </h3>
-                    <p className="text-sm font-bold text-purple-400 mb-4">{item.company}</p>
-                    <p className={`text-xs sm:text-sm mb-5 leading-relaxed ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                    <p className={`text-sm font-bold ${badgeTextClass} mb-4`}>{item.company}</p>
+                    <p className={`text-xs sm:text-sm mb-5 leading-relaxed ${bodyTextClass}`}>
                       {item.description}
                     </p>
 
@@ -2260,7 +2308,7 @@ const Portfolio = () => {
                             className="mt-1 w-2 h-2 rounded-full shrink-0"
                             style={{ background: `linear-gradient(135deg, ${clr.from}, ${clr.to})` }}
                           />
-                          <span className="text-xs sm:text-sm text-gray-400">{achievement}</span>
+                          <span className={`text-xs sm:text-sm ${subTextClass}`}>{achievement}</span>
                         </li>
                       ))}
                     </ul>
@@ -2271,7 +2319,7 @@ const Portfolio = () => {
                     className={`absolute left-0 md:left-1/2 top-8 transform md:-translate-x-1/2 w-4 h-4 rounded-full border-2 transition-all duration-500 group-hover:scale-125`}
                     style={{
                       background: clr.from,
-                      borderColor: '#ffffff',
+                      borderColor: isDark ? '#ffffff' : '#0f172a',
                       boxShadow: `0 0 16px ${clr.from}`,
                     }}
                   />
@@ -2295,18 +2343,18 @@ const Portfolio = () => {
           <div className="text-center mb-20">
             <div
               className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border backdrop-blur-xl"
-              style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)', boxShadow: '0 0 30px rgba(139,92,246,0.1)' }}
+              style={badgePillStyle}
             >
-              <Award className="w-4 h-4 text-purple-400" />
-              <span className="text-xs font-bold tracking-widest uppercase text-purple-400">Éducation & Certifications</span>
+              <Award className={badgeIconClass} />
+              <span className={`text-xs font-bold tracking-widest uppercase ${badgeTextClass}`}>Éducation & Certifications</span>
             </div>
             <h2
               className="text-4xl sm:text-5xl lg:text-6xl font-black mb-5 tracking-tight"
-              style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+              style={{ background: headingGradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               Ma Formation
             </h2>
-            <p className="text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+            <p className={`text-base ${subTextClass} max-w-xl mx-auto leading-relaxed`}>
               Apprentissage continu et développement professionnel via des formations certifiées
             </p>
           </div>
@@ -2341,12 +2389,7 @@ const Portfolio = () => {
                   {/* Card body */}
                   <div
                     className="relative w-full rounded-3xl overflow-hidden flex flex-col justify-between"
-                    style={{
-                      background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                      backdropFilter: 'blur(28px)',
-                      border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                      boxShadow: `0 20px 50px rgba(0,0,0,${theme === 'dark' ? '0.4' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                    }}
+                    style={cardSurfaceStyle}
                   >
                     {/* Top accent bar */}
                     <div
@@ -2403,9 +2446,9 @@ const Portfolio = () => {
                             <span
                               key={sIdx}
                               className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all duration-200 hover:scale-105 ${
-                                theme === 'dark'
+                                isDark
                                   ? 'bg-white/5 border-white/10 text-gray-300'
-                                  : 'bg-black/5 border-black/10 text-gray-700'
+                                  : 'bg-slate-100 border-slate-300 text-slate-800'
                               }`}
                             >
                               {skill}
@@ -2429,11 +2472,11 @@ const Portfolio = () => {
                         className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 border transition-all duration-300 hover:scale-[1.02] shadow-sm"
                         style={{
                           background: `linear-gradient(135deg, ${clr.from}18, ${clr.to}18)`,
-                          borderColor: `${clr.from}40`,
-                          color: theme === 'dark' ? '#e2e8f0' : '#1e293b',
+                          borderColor: isDark ? `${clr.from}40` : `${clr.from}70`,
+                          color: isDark ? '#e2e8f0' : '#0f172a',
                         }}
                       >
-                        <Search size={14} className="text-purple-400" />
+                        <Search size={14} className={badgeTextClass} />
                         <span>Voir le Certificat</span>
                       </button>
                     </div>
@@ -2458,25 +2501,25 @@ const Portfolio = () => {
           <div className="text-center mb-20">
             <div
               className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border backdrop-blur-xl"
-              style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.25)', boxShadow: '0 0 30px rgba(139,92,246,0.1)' }}
+              style={badgePillStyle}
             >
-              <Mail className="w-4 h-4 text-purple-400" />
-              <span className="text-xs font-bold tracking-widest uppercase text-purple-400">Contactez-moi</span>
+              <Mail className={badgeIconClass} />
+              <span className={`text-xs font-bold tracking-widest uppercase ${badgeTextClass}`}>Contactez-moi</span>
             </div>
             <h2
               className="text-4xl sm:text-5xl lg:text-6xl font-black mb-5 tracking-tight"
-              style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+              style={{ background: headingGradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               Contactez-moi
             </h2>
-            <p className="text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+            <p className={`text-base ${subTextClass} max-w-xl mx-auto leading-relaxed`}>
               Prêt à concrétiser votre vision ? Parlons de votre projet
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 items-stretch">
 
-            {/* Left Card: Commencer un Projet - border removed */}
+            {/* Left Card: Commencer un Projet */}
             <div className="group relative transition-all duration-500 hover:-translate-y-1.5 flex">
               <div
                 className="absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
@@ -2485,11 +2528,7 @@ const Portfolio = () => {
 
               <div
                 className="relative w-full rounded-3xl overflow-hidden p-7 sm:p-9 flex flex-col justify-between"
-                style={{
-                  background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                  backdropFilter: 'blur(28px)',
-                  boxShadow: `0 24px 64px rgba(0,0,0,${theme === 'dark' ? '0.45' : '0.08'})`,
-                }}
+                style={cardSurfaceStyle}
               >
                 {/* Shimmer sweep */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
@@ -2499,31 +2538,31 @@ const Portfolio = () => {
                 <div className="relative z-10">
                   <h3
                     className="text-2xl sm:text-3xl font-extrabold mb-4 leading-snug tracking-tight"
-                    style={{ color: theme === 'dark' ? '#f1f5f9' : '#0f172a' }}
+                    style={{ color: isDark ? '#f1f5f9' : '#0f172a' }}
                   >
-                    Commencer un <span className="text-blue-400">Projet</span>
+                    Commencer un <span className={isDark ? 'text-blue-400' : 'text-blue-600'}>Projet</span>
                   </h3>
-                  <p className={`text-sm sm:text-base mb-8 leading-relaxed ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                  <p className={`text-sm sm:text-base mb-8 leading-relaxed ${bodyTextClass}`}>
                     Je suis toujours intéressé par de nouveaux projets et opportunités. N'hésitez pas à me contacter pour discuter de votre projet !
                   </p>
 
                   <div className="space-y-4">
                     {/* Email Card */}
                     <a
-                      href="mailto:ouabenmohamed74@gmail.com"
+                      href="mailto:mohamedouaben10@gmail.com"
                       className="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02] group/link"
                       style={{
-                        background: theme === 'dark' ? 'rgba(59,130,246,0.06)' : 'rgba(59,130,246,0.04)',
-                        borderColor: 'rgba(59,130,246,0.2)',
+                        background: isDark ? 'rgba(59,130,246,0.06)' : 'rgba(59,130,246,0.06)',
+                        borderColor: isDark ? 'rgba(59,130,246,0.25)' : 'rgba(37,99,235,0.35)',
                       }}
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 text-blue-400 shrink-0 group-hover/link:scale-110 transition-transform">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/35 shrink-0 group-hover/link:scale-110 transition-transform ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
                         <Mail size={22} />
                       </div>
                       <div className="min-w-0">
-                        <p className={`font-bold text-xs uppercase tracking-wider text-gray-400`}>Email</p>
-                        <p className={`text-sm sm:text-base font-semibold truncate ${theme === 'dark' ? 'text-gray-100 group-hover/link:text-blue-400' : 'text-gray-900 group-hover/link:text-blue-600'} transition-colors`}>
-                          ouabenmohamed74@gmail.com
+                        <p className={`font-bold text-xs uppercase tracking-wider ${subTextClass}`}>Email</p>
+                        <p className={`text-sm sm:text-base font-semibold truncate ${isDark ? 'text-gray-100 group-hover/link:text-blue-400' : 'text-slate-900 group-hover/link:text-blue-600'} transition-colors`}>
+                          mohamedouaben10@gmail.com
                         </p>
                       </div>
                     </a>
@@ -2535,16 +2574,16 @@ const Portfolio = () => {
                       rel="noopener noreferrer"
                       className="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02] group/link"
                       style={{
-                        background: theme === 'dark' ? 'rgba(168,85,247,0.06)' : 'rgba(168,85,247,0.04)',
-                        borderColor: 'rgba(168,85,247,0.2)',
+                        background: isDark ? 'rgba(168,85,247,0.06)' : 'rgba(168,85,247,0.06)',
+                        borderColor: isDark ? 'rgba(168,85,247,0.25)' : 'rgba(147,51,234,0.35)',
                       }}
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 text-purple-400 shrink-0 group-hover/link:scale-110 transition-transform">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/35 shrink-0 group-hover/link:scale-110 transition-transform ${badgeTextClass}`}>
                         <Github size={22} />
                       </div>
                       <div className="min-w-0">
-                        <p className={`font-bold text-xs uppercase tracking-wider text-gray-400`}>GitHub</p>
-                        <p className={`text-sm sm:text-base font-semibold truncate ${theme === 'dark' ? 'text-gray-100 group-hover/link:text-purple-400' : 'text-gray-900 group-hover/link:text-purple-600'} transition-colors`}>
+                        <p className={`font-bold text-xs uppercase tracking-wider ${subTextClass}`}>GitHub</p>
+                        <p className={`text-sm sm:text-base font-semibold truncate ${isDark ? 'text-gray-100 group-hover/link:text-purple-400' : 'text-slate-900 group-hover/link:text-purple-700'} transition-colors`}>
                           https://github.com/OUABEN
                         </p>
                       </div>
@@ -2557,16 +2596,16 @@ const Portfolio = () => {
                       rel="noopener noreferrer"
                       className="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.02] group/link"
                       style={{
-                        background: theme === 'dark' ? 'rgba(59,130,246,0.06)' : 'rgba(59,130,246,0.04)',
-                        borderColor: 'rgba(59,130,246,0.2)',
+                        background: isDark ? 'rgba(59,130,246,0.06)' : 'rgba(59,130,246,0.06)',
+                        borderColor: isDark ? 'rgba(59,130,246,0.25)' : 'rgba(37,99,235,0.35)',
                       }}
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-blue-600/20 to-indigo-500/20 border border-blue-500/30 text-blue-400 shrink-0 group-hover/link:scale-110 transition-transform">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br from-blue-600/20 to-indigo-500/20 border border-blue-500/35 shrink-0 group-hover/link:scale-110 transition-transform ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
                         <Linkedin size={22} />
                       </div>
                       <div className="min-w-0">
-                        <p className={`font-bold text-xs uppercase tracking-wider text-gray-400`}>LinkedIn</p>
-                        <p className={`text-sm sm:text-base font-semibold truncate ${theme === 'dark' ? 'text-gray-100 group-hover/link:text-blue-400' : 'text-gray-900 group-hover/link:text-blue-600'} transition-colors`}>
+                        <p className={`font-bold text-xs uppercase tracking-wider ${subTextClass}`}>LinkedIn</p>
+                        <p className={`text-sm sm:text-base font-semibold truncate ${isDark ? 'text-gray-100 group-hover/link:text-blue-400' : 'text-slate-900 group-hover/link:text-blue-600'} transition-colors`}>
                           linkedin.com/in/mohamed-ouaben
                         </p>
                       </div>
@@ -2585,12 +2624,7 @@ const Portfolio = () => {
 
               <div
                 className="relative w-full rounded-3xl overflow-hidden p-7 sm:p-9 flex flex-col justify-between"
-                style={{
-                  background: theme === 'dark' ? 'rgba(10,10,22,0.75)' : 'rgba(255,255,255,0.92)',
-                  backdropFilter: 'blur(28px)',
-                  border: theme === 'dark' ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(0,0,0,0.06)',
-                  boxShadow: `0 24px 64px rgba(0,0,0,${theme === 'dark' ? '0.45' : '0.08'}), inset 0 1px 0 rgba(255,255,255,0.05)`,
-                }}
+                style={cardSurfaceStyle}
               >
                 {/* Left Accent bar */}
                 <div
@@ -2637,9 +2671,9 @@ const Portfolio = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className={`peer w-full px-4 py-3.5 rounded-2xl border ${
-                          theme === 'dark'
+                          isDark
                             ? 'bg-white/5 border-white/10 text-white focus:border-purple-400 focus:bg-white/[0.08]'
-                            : 'bg-black/5 border-black/10 text-gray-900 focus:border-purple-500 focus:bg-white'
+                            : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-purple-600 focus:bg-white'
                         } focus:outline-none focus:ring-4 focus:ring-purple-500/10 transition-all duration-300 placeholder-transparent text-sm font-medium`}
                         placeholder="John Doe"
                       />
@@ -2649,9 +2683,9 @@ const Portfolio = () => {
                           peer-placeholder-shown:text-sm peer-placeholder-shown:top-3.5
                           peer-focus:-top-2.5 peer-focus:text-[11px] peer-focus:px-2
                           ${formData.name ? '-top-2.5 text-[11px] px-2' : ''}
-                          ${theme === 'dark' ? 'text-gray-400 peer-focus:text-purple-400' : 'text-gray-500 peer-focus:text-purple-600'}
+                          ${isDark ? 'text-gray-400 peer-focus:text-purple-400' : 'text-slate-600 peer-focus:text-purple-700'}
                         `}
-                        style={{ background: formData.name ? (theme === 'dark' ? '#0d0d1a' : '#ffffff') : 'transparent' }}
+                        style={{ background: formData.name ? (isDark ? '#0d0d1a' : '#ffffff') : 'transparent' }}
                       >
                         Nom Complet
                       </label>
@@ -2666,9 +2700,9 @@ const Portfolio = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className={`peer w-full px-4 py-3.5 rounded-2xl border ${
-                          theme === 'dark'
+                          isDark
                             ? 'bg-white/5 border-white/10 text-white focus:border-purple-400 focus:bg-white/[0.08]'
-                            : 'bg-black/5 border-black/10 text-gray-900 focus:border-purple-500 focus:bg-white'
+                            : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-purple-600 focus:bg-white'
                         } focus:outline-none focus:ring-4 focus:ring-purple-500/10 transition-all duration-300 placeholder-transparent text-sm font-medium`}
                         placeholder="john@example.com"
                       />
@@ -2678,9 +2712,9 @@ const Portfolio = () => {
                           peer-placeholder-shown:text-sm peer-placeholder-shown:top-3.5
                           peer-focus:-top-2.5 peer-focus:text-[11px] peer-focus:px-2
                           ${formData.email ? '-top-2.5 text-[11px] px-2' : ''}
-                          ${theme === 'dark' ? 'text-gray-400 peer-focus:text-purple-400' : 'text-gray-500 peer-focus:text-purple-600'}
+                          ${isDark ? 'text-gray-400 peer-focus:text-purple-400' : 'text-slate-600 peer-focus:text-purple-700'}
                         `}
-                        style={{ background: formData.email ? (theme === 'dark' ? '#0d0d1a' : '#ffffff') : 'transparent' }}
+                        style={{ background: formData.email ? (isDark ? '#0d0d1a' : '#ffffff') : 'transparent' }}
                       >
                         Adresse Email
                       </label>
@@ -2696,9 +2730,9 @@ const Portfolio = () => {
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         rows="4"
                         className={`peer w-full px-4 py-3.5 rounded-2xl border ${
-                          theme === 'dark'
+                          isDark
                             ? 'bg-white/5 border-white/10 text-white focus:border-purple-400 focus:bg-white/[0.08]'
-                            : 'bg-black/5 border-black/10 text-gray-900 focus:border-purple-500 focus:bg-white'
+                            : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-purple-600 focus:bg-white'
                         } focus:outline-none focus:ring-4 focus:ring-purple-500/10 transition-all duration-300 placeholder-transparent resize-none text-sm font-medium`}
                         placeholder="Tell me about your project..."
                       />
@@ -2708,9 +2742,9 @@ const Portfolio = () => {
                           peer-placeholder-shown:text-sm peer-placeholder-shown:top-3.5
                           peer-focus:-top-2.5 peer-focus:text-[11px] peer-focus:px-2
                           ${formData.message ? '-top-2.5 text-[11px] px-2' : ''}
-                          ${theme === 'dark' ? 'text-gray-400 peer-focus:text-purple-400' : 'text-gray-500 peer-focus:text-purple-600'}
+                          ${isDark ? 'text-gray-400 peer-focus:text-purple-400' : 'text-slate-600 peer-focus:text-purple-700'}
                         `}
-                        style={{ background: formData.message ? (theme === 'dark' ? '#0d0d1a' : '#ffffff') : 'transparent' }}
+                        style={{ background: formData.message ? (isDark ? '#0d0d1a' : '#ffffff') : 'transparent' }}
                       >
                         Votre Message
                       </label>
@@ -2762,8 +2796,8 @@ const Portfolio = () => {
       <footer
         className="py-14 px-4 sm:px-6 relative overflow-hidden"
         style={{
-          background: theme === 'dark' ? '#07070f' : '#f1f5f9',
-          borderTop: theme === 'dark' ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
+          background: isDark ? '#07070f' : '#e2e8f0',
+          borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.16)',
         }}
       >
         <div className="max-w-6xl mx-auto">
@@ -2779,7 +2813,7 @@ const Portfolio = () => {
               >
                 {'<OUABEN />'}
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-gray-400">
+              <p className={`text-xs sm:text-sm font-semibold ${subTextClass}`}>
                 Ingénierie Logicielle – Agadir, Maroc
               </p>
             </div>
@@ -2790,9 +2824,9 @@ const Portfolio = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`w-11 h-11 rounded-2xl flex items-center justify-center border transition-all duration-300 hover:scale-110 ${
-                  theme === 'dark'
+                  isDark
                     ? 'bg-white/5 border-white/10 text-gray-300 hover:text-white hover:border-white/30 hover:bg-white/10'
-                    : 'bg-black/5 border-black/10 text-gray-700 hover:text-black hover:border-black/30 hover:bg-black/10'
+                    : 'bg-white border-slate-300 text-slate-800 hover:text-black hover:border-slate-500 hover:bg-slate-50 shadow-sm'
                 }`}
                 aria-label="GitHub"
               >
@@ -2803,20 +2837,20 @@ const Portfolio = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`w-11 h-11 rounded-2xl flex items-center justify-center border transition-all duration-300 hover:scale-110 ${
-                  theme === 'dark'
+                  isDark
                     ? 'bg-white/5 border-white/10 text-gray-300 hover:text-blue-400 hover:border-blue-400/40 hover:bg-blue-500/10'
-                    : 'bg-black/5 border-black/10 text-gray-700 hover:text-blue-600 hover:border-blue-600/40 hover:bg-blue-50'
+                    : 'bg-white border-slate-300 text-slate-800 hover:text-blue-600 hover:border-blue-600 hover:bg-blue-50 shadow-sm'
                 }`}
                 aria-label="LinkedIn"
               >
                 <Linkedin size={18} />
               </a>
               <a
-                href="mailto:ouabenmohamed74@gmail.com"
+                href="mailto:mohamedouaben10@gmail.com"
                 className={`w-11 h-11 rounded-2xl flex items-center justify-center border transition-all duration-300 hover:scale-110 ${
-                  theme === 'dark'
+                  isDark
                     ? 'bg-white/5 border-white/10 text-gray-300 hover:text-pink-400 hover:border-pink-400/40 hover:bg-pink-500/10'
-                    : 'bg-black/5 border-black/10 text-gray-700 hover:text-pink-600 hover:border-pink-600/40 hover:bg-pink-50'
+                    : 'bg-white border-slate-300 text-slate-800 hover:text-pink-600 hover:border-pink-600 hover:bg-pink-50 shadow-sm'
                 }`}
                 aria-label="Email"
               >
@@ -2825,8 +2859,8 @@ const Portfolio = () => {
             </div>
           </div>
 
-          <div className="mt-10 pt-8 border-t border-gray-700/20 text-center">
-            <p className="text-xs sm:text-sm font-semibold text-gray-500">
+          <div className={`mt-10 pt-8 border-t ${isDark ? 'border-gray-700/20' : 'border-slate-300'} text-center`}>
+            <p className={`text-xs sm:text-sm font-semibold ${subTextClass}`}>
               © {new Date().getFullYear()} OUABEN Mohamed. Tous droits réservés.
             </p>
           </div>
